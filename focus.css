@@ -1,0 +1,150 @@
+/* ---------- Focus ---------- */
+.focus-screen [hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.focus-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 820px) { .focus-grid { grid-template-columns: minmax(0, 1fr); } }
+
+.focus-panel { min-height: 560px; overflow: hidden; }
+.focus-pile { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.focus-panel.away .focus-pile { opacity: 0.12; transform: translateY(40px); }
+.focus-pile .marble { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: grab; touch-action: none; transform-origin: 50% 54%; will-change: transform; }
+.focus-pile .marble:active { cursor: grabbing; }
+.focus-empty { position: absolute; left: 0; right: 0; bottom: 32px; text-align: center; color: var(--t2); font-size: 14px; pointer-events: none; }
+
+.focus-timer { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 52px 20px 0; text-align: center; pointer-events: none; }
+.focus-timer > * { pointer-events: auto; }
+.focus-status { min-height: 20px; font-size: 14px; font-weight: 600; color: var(--accent); }
+.focus-clock { font-size: clamp(72px, 13vw, 120px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 0 40px rgba(140, 217, 255, 0.25); }
+.focus-panel.running .focus-clock { text-shadow: 0 0 48px rgba(140, 217, 255, 0.45); }
+.focus-length select { width: auto; height: 38px; padding: 0 16px; border-radius: 999px; font-weight: 600; cursor: pointer; }
+.focus-controls { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+.fstats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.fstat { background: var(--fill); border-radius: var(--r-row); padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.fstat b { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fstat > span:last-child { font-size: 13px; color: var(--t2); }
+.fweek { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
+.fweek .fday { height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
+.fweek .fday i { width: 100%; max-width: 26px; border-radius: 8px 8px 4px 4px; background: rgba(140, 217, 255, 0.35); }
+.fweek .fday.today i { background: var(--accent); box-shadow: 0 0 16px rgba(140, 217, 255, 0.4); }
+.fweek .fday span { font-size: 11px; color: var(--t2); }
+.fpile-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+.fnote { margin-top: 12px; font-size: 13px; color: var(--error); }
+.focus-settings { margin-bottom: 14px; }
+.fsettings { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 12px; }
+.ffield { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--t2); }
+.ffield select { height: 40px; padding: 0 12px; cursor: pointer; }
+
+/* Timer looks: Glow, Ring, Tide and Mist. Used full screen and in picture in picture. */
+.fsub { margin-top: 20px; }
+.flooks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+@media (max-width: 560px) { .flooks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.flook { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px; border-radius: var(--r-row); background: var(--fill); border: 1px solid transparent; font-size: 13px; font-weight: 600; color: var(--t2); transition: border-color 0.2s, color 0.2s; }
+.flook:hover { color: var(--t1); }
+.flook[aria-checked="true"] { border-color: rgba(140, 217, 255, 0.7); color: var(--t1); box-shadow: 0 0 0 3px rgba(140, 217, 255, 0.15); }
+.flook-swatch { width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; }
+.sw-glow { background: radial-gradient(circle at 25% 20%, rgba(140, 217, 255, 0.6), transparent 55%), radial-gradient(circle at 80% 95%, rgba(247, 173, 82, 0.45), transparent 50%), #070b11; }
+.sw-ring { background: radial-gradient(circle, transparent 33%, #8CD9FF 34%, #F7AD52 37%, transparent 38%), #080c12; }
+.sw-tide { background: linear-gradient(90deg, #070b11 0 20%, transparent 20% 47%, #070b11 47% 53%, transparent 53% 80%, #070b11 80%), linear-gradient(#070b11 0 20%, #162231 20% 50%, #05080c 50% 52%, #162231 52% 58%, #2f6a8c 58% 80%, #070b11 80%); }
+.sw-mist { background: url("scenery.jpg") center / cover; filter: blur(1.5px) brightness(0.75); }
+
+.focus-full { position: fixed; inset: 0; z-index: 200; background: #070b11; }
+.focus-full[hidden] { display: none; }
+.focus-full:not(.awake) { cursor: none; }
+.ffull-controls { position: absolute; left: 50%; bottom: 7vh; transform: translateX(-50%); z-index: 2; display: flex; gap: 10px; opacity: 0; transition: opacity 0.5s var(--ease); }
+.focus-full.awake .ffull-controls, .ffull-controls:focus-within { opacity: 1; }
+.ffull-controls [hidden] { display: none; }
+
+.fface { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; color: #fff; }
+.fface-bg { position: absolute; inset: 0; pointer-events: none; }
+.fface-bg > * { display: none; }
+.fface-main { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2vmin; }
+.fface-label { min-height: 1.2em; font-size: clamp(12px, 2.2vmin, 22px); font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.fface-clock { display: flex; font-size: clamp(64px, 24vmin, 280px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; transition: opacity 0.6s; }
+.fface-clock .d { display: inline-block; min-width: 0.6em; text-align: center; }
+.fface-clock .colon { opacity: 0.55; padding: 0 0.02em; transform: translateY(-0.06em); animation: fpulse 2s ease-in-out infinite; }
+.fface-clock .d.flow { animation: fdigit 0.7s var(--ease) both; }
+.fface.paused .fface-clock { opacity: 0.5; }
+.fface.paused .colon { animation: none; }
+@keyframes fdigit { from { opacity: 0; transform: translateY(0.18em); filter: blur(8px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes fpulse { 50% { opacity: 0.2; } }
+
+/* Glow: soft light drifting behind breathing digits */
+.fface.look-glow { background: radial-gradient(120% 90% at 50% 110%, #12233a 0%, #070b11 60%); }
+.look-glow .blob { display: block; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(80px); }
+.look-glow .blob.a { background: #8CD9FF; opacity: 0.32; left: -15vmax; top: -20vmax; animation: fdrift 22s ease-in-out infinite alternate; }
+.look-glow .blob.b { background: #F7AD52; opacity: 0.2; right: -20vmax; bottom: -25vmax; animation: fdrift 28s ease-in-out infinite alternate-reverse; }
+.look-glow .fface-clock { text-shadow: 0 0 40px rgba(140, 217, 255, 0.55); animation: fbreathe 6s ease-in-out infinite; }
+@keyframes fdrift { to { transform: translate(18vmax, 14vmax) scale(1.15); } }
+@keyframes fbreathe { 50% { text-shadow: 0 0 80px rgba(140, 217, 255, 0.85), 0 0 20px rgba(140, 217, 255, 0.4); } }
+
+/* Ring: a glowing ring fills as the session passes */
+.fface.look-ring { background: #080c12; }
+.look-ring .ring { display: block; position: absolute; left: 50%; top: 50%; width: min(78vmin, 720px); height: min(78vmin, 720px); transform: translate(-50%, -50%) rotate(-90deg); }
+.look-ring .blob.a { display: block; position: absolute; left: 50%; top: 50%; width: 50vmin; height: 50vmin; border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(140, 217, 255, 0.16), transparent 70%); animation: fswell 5s ease-in-out infinite; }
+.ring .track { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 3; }
+.ring .arc { fill: none; stroke: url(#fr-g); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1s linear; filter: drop-shadow(0 0 6px rgba(140, 217, 255, 0.7)); }
+.look-ring .fface-clock { font-size: clamp(56px, 16vmin, 200px); font-weight: 600; }
+@keyframes fswell { 50% { transform: translate(-50%, -50%) scale(1.25); opacity: 0.6; } }
+
+/* Tide: a flip clock, with water rising inside every card as the session passes */
+.fface.look-tide { background: radial-gradient(120% 80% at 50% 100%, #0f1c2c, #070b11 65%); }
+.look-tide .fface-clock { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fflip { display: none; align-items: center; gap: 1.4vmin; font-size: clamp(52px, 21vmin, 250px); font-weight: 700; font-variant-numeric: tabular-nums; perspective: 900px; }
+.look-tide .fflip { display: flex; }
+.fflip-colon { font-size: 0.6em; opacity: 0.5; margin: 0 0.06em; animation: fpulse 2s ease-in-out infinite; }
+.fface.paused .fflip { opacity: 0.55; }
+.fcard { position: relative; width: 0.8em; height: 1.2em; border-radius: 0.1em; box-shadow: 0 0.08em 0.25em rgba(0, 0, 0, 0.5); }
+.fcard::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: max(1px, 0.012em); background: rgba(0, 0, 0, 0.6); z-index: 3; }
+.fhalf, .fflap { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; }
+.fhalf.top, .fflap.top { top: 0; border-radius: 0.1em 0.1em 0 0; }
+.fhalf.bottom, .fflap.bottom { bottom: 0; border-radius: 0 0 0.1em 0.1em; }
+.fpane { position: absolute; left: 0; right: 0; top: 0; height: 200%; display: grid; place-items: center; background: linear-gradient(#18263a, #0d1621); }
+.bottom > .fpane { top: -100%; }
+.fpane > span { position: relative; z-index: 1; line-height: 1; text-shadow: 0 0.03em 0.12em rgba(0, 0, 0, 0.45); }
+.fwater { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--p, 0) * 100%); background: linear-gradient(#2f6a8c, #1b4566); transition: height 1s linear; }
+.fwater svg { position: absolute; left: 0; bottom: calc(100% - 1px); width: 400%; height: 0.08em; fill: #2f6a8c; animation: fwave 9s linear infinite; }
+.fflap { z-index: 2; backface-visibility: hidden; }
+.fflap.top { transform-origin: 50% 100%; animation: fliptop 0.28s ease-in both; }
+.fflap.bottom { transform-origin: 50% 0; animation: flipbottom 0.28s ease-out 0.28s both; }
+.fflap.top > .fpane { box-shadow: inset 0 -0.3em 0.3em -0.2em rgba(0, 0, 0, 0.35); }
+@keyframes fliptop { to { transform: rotateX(-90deg); } }
+@keyframes flipbottom { from { transform: rotateX(90deg); } to { transform: none; } }
+@keyframes fwave { to { transform: translateX(-50%); } }
+
+/* Mist: your scenery, blurred, with thin floating digits */
+.fface.look-mist { background: #0b1018; }
+.look-mist .mist { display: block; position: absolute; inset: -60px; background: url("scenery.jpg") center / cover; filter: blur(28px) brightness(0.5) saturate(1.1); animation: fmist 40s ease-in-out infinite alternate; }
+.look-mist .fface-clock { font-weight: 200; letter-spacing: 0.02em; animation: ffloat 7s ease-in-out infinite; }
+.look-mist .fface-label { font-weight: 500; letter-spacing: 0.35em; }
+@keyframes fmist { to { transform: scale(1.12) translate(-2%, -2%); } }
+@keyframes ffloat { 50% { transform: translateY(-1.2vmin); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fface, .fface * { animation: none !important; }
+}
+.pip-source { position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none; left: 0; top: 0; }
+
+/* Debug panel: only on your own computer */
+.fdebug { position: fixed; left: 14px; bottom: 14px; z-index: 150; max-width: min(560px, calc(100vw - 28px)); padding: 6px; border-radius: 16px; font-size: 12px; }
+.fdebug[hidden], .fdebug-body[hidden] { display: none; }
+.fdebug-toggle { height: 28px; padding: 0 12px; border-radius: 999px; font-weight: 700; letter-spacing: 0.04em; color: var(--doing); background: rgba(247, 173, 82, 0.14); }
+.fdebug-body { padding: 8px 6px 4px; display: grid; gap: 6px; }
+.fdebug-info { font-variant-numeric: tabular-nums; color: var(--accent); padding-bottom: 2px; }
+.fdebug-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.fdebug-row > span { width: 64px; color: var(--t2); font-weight: 600; }
+.fdebug-row button { height: 26px; padding: 0 9px; border-radius: 8px; background: var(--fill); font-weight: 600; }
+.fdebug-row button:hover { background: var(--fill-hover); }
+.fdebug-row button.on { background: var(--accent); color: var(--ink); }
+
+/* Overtime: the timer runs past its goal, shows a minus sign and turns warm gold */
+.focus-panel.over .focus-clock { color: #FFE2B0; text-shadow: 0 0 44px rgba(247, 173, 82, 0.45); }
+.focus-panel.over .focus-status { color: var(--doing); }
+.fface-clock .sign, .fflip-sign { display: none; opacity: 0.7; margin-right: 0.04em; }
+.fface.over .fface-clock .sign { display: inline-block; }
+.fface.over .fflip-sign { display: inline-block; font-size: 0.7em; }
+.fface.over .fface-clock, .fface.over .fflip { color: #FFE2B0; }
+.fface.over.look-glow .fface-clock { text-shadow: 0 0 60px rgba(247, 173, 82, 0.6); }
+.fface.over .ring .arc { stroke: #F7AD52; animation: fglow 2.4s ease-in-out infinite; }
+@keyframes fglow { 50% { filter: drop-shadow(0 0 14px rgba(247, 173, 82, 0.9)); } }
+.faccount { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--t2); }

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<meta name="description" content="The Vox Focus timer: Pomodoro sessions, overtime, flow and a pile of ice marbles.">
+<title>Vox Timer</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3CradialGradient id=%22g%22 cx=%22.38%22 cy=%22.32%22 r=%22.75%22%3E%3Cstop offset=%220%22 stop-color=%22%23f2fbff%22/%3E%3Cstop offset=%22.35%22 stop-color=%22%23a9e4ff%22/%3E%3Cstop offset=%22.8%22 stop-color=%22%233d8fbf%22/%3E%3Cstop offset=%221%22 stop-color=%22%231d4f72%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22url(%23g)%22/%3E%3Ccircle cx=%2239%22 cy=%2254%22 r=%225%22 fill=%22%2310324a%22/%3E%3Ccircle cx=%2261%22 cy=%2254%22 r=%225%22 fill=%22%2310324a%22/%3E%3Cpath d=%22M43 64Q50 71 57 64%22 stroke=%22%2310324a%22 stroke-width=%224%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="focus.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js"></script>
+</head>
+<body>
+<div class="scenery"></div>
+<div id="app" class="app"></div>
+<div id="toast" class="toast glass" role="status"></div>
+<script src="shared-auth.js"></script>
+<script src="app.js"></script>
+<script src="focus.js"></script>
+</body>
+</html>
